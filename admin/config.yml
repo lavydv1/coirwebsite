@@ -1,0 +1,31 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "site_data"
+    label: "Website Content"
+    files:
+      - label: "Products & Videos"
+        name: "content"
+        file: "data/content.json"
+        fields:
+          - label: "हमारे मुख्य उत्पाद (Products)"
+            name: "products"
+            widget: "list"
+            fields:
+              - {label: "Product Name", name: "title", widget: "string"}
+              - {label: "Price", name: "price", widget: "string"}
+              - {label: "Image", name: "image", widget: "image"}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Status (जैसे: स्टॉक में है)", name: "status", widget: "string", default: "स्टॉक में है"}
+          - label: "एक्टिविटी वीडियो (Activity Videos)"
+            name: "videos"
+            widget: "list"
+            fields:
+              - {label: "Video Title", name: "title", widget: "string"}
+              - {label: "Video File (MP4) या YouTube Link", name: "video_url", widget: "string"}
+              - {label: "Short Note", name: "description", widget: "text", required: false}
