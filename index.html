@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coir Rope & Peat Enterprises</title>
+  <!-- Netlify Identity Widget (Admin Panel के लिए ज़रूरी) -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #f8f9fa; color: #333; line-height: 1.5; }
+
+    /* Header */
+    header {
+      background-color: #2b1d14;
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { font-size: 1.15rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .logo span { color: #f4b400; }
+    nav a { color: #fff; text-decoration: none; margin-left: 16px; font-size: 0.95rem; }
+    nav a:hover { color: #f4b400; }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(20, 12, 8, 0.72), rgba(20, 12, 8, 0.78)), url('factory.jpeg') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .badge {
+      display: inline-block;
+      background-color: #f4b400;
+      color: #2b1d14;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 2rem; margin-bottom: 12px; line-height: 1.3; }
+    .hero p { font-size: 1rem; max-width: 600px; margin: 0 auto 24px; color: #e6e6e6; }
+    .btn-primary {
+      display: inline-block;
+      background-color: #a66a38;
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background-color: #8c562a; }
+
+    /* Sections */
+    .section { max-width: 1100px; margin: 0 auto; padding: 48px 16px; }
+    .section-title { text-align: center; margin-bottom: 30px; }
+    .section-title h2 { font-size: 1.7rem; color: #2b1d14; display: inline-block; padding-bottom: 6px; border-bottom: 3px solid #f4b400; }
+    .section-title p { color: #666; margin-top: 8px; font-size: 0.95rem; }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+    .card img { width: 100%; height: 220px; object-fit: cover; }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+    .card-body h3 { font-size: 1.15rem; color: #2b1d14; margin-bottom: 8px; }
+    .card-body p { font-size: 0.9rem; color: #555; margin-bottom: 16px; flex-grow: 1; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+    .price { font-size: 1.05rem; font-weight: 700; color: #b45309; }
+    .status {
+      background-color: #16a34a;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .btn-whatsapp {
+      display: block;
+      text-align: center;
+      background-color: #25D366;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-whatsapp:hover { background-color: #1ebe5d; }
+
+    /* Video Section */
+    .video-section { background-color: #fff; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+    .video-card {
+      background: #f8f9fa;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      padding-bottom: 14px;
+    }
+    .video-wrapper { position: relative; width: 100%; padding-top: 56.25%; background: #000; }
+    .video-wrapper iframe, .video-wrapper video {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;
+    }
+    .video-placeholder {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      color: #ccc; font-size: 0.9rem; text-align: center; padding: 12px;
+    }
+    .video-info { padding: 14px 16px 0; }
+    .video-info h3 { font-size: 1.05rem; color: #2b1d14; margin-bottom: 4px; }
+    .video-info p { font-size: 0.88rem; color: #666; }
+
+    /* Contact Form */
+    .contact-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+    .contact-box input, .contact-box textarea, .contact-box select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 14px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .contact-box button {
+      width: 100%;
+      background-color: #2b1d14;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .contact-box button:hover { background-color: #463022; }
+
+    footer { background: #2b1d14; color: #ccc; text-align: center; padding: 18px; font-size: 0.85rem; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.5rem; }
+      nav a { margin-left: 10px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo"><span>👑</span> Coir Rope & Peat Enterprises</div>
+    <nav>
+      <a href="#products">उत्पाद</a>
+      <a href="#videos">वीडियो</a>
+      <a href="#contact">संपर्क</a>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="badge">फैक्ट्री रेट्स पर उपलब्ध</div>
+    <h1>उच्च गुणवत्ता वाले नारियल उत्पाद एवं रस्सी निर्माता</h1>
+    <p>100% प्राकृतिक, मजबूत और भरोसेमंद उत्पाद सीधे मैन्युफैक्चरर से खरीदें।</p>
+    <a href="#products" class="btn-primary">उत्पाद लिस्ट देखें</a>
+  </section>
+
+  <!-- Products Section (Top) -->
+  <section id="products" class="section">
+    <div class="section-title">
+      <h2>हमारे मुख्य उत्पाद</h2>
+      <p>थोक रेट और प्रीमियम एक्सपोर्ट क्वालिटी में उपलब्ध</p>
+    </div>
+    <div id="product-grid" class="grid">
+      <!-- Products data/content.json से अपने आप यहाँ लोड होंगे -->
+    </div>
+  </section>
+
+  <!-- Activity Videos Section (Bottom) -->
+  <section id="videos" class="video-section">
+    <div class="section">
+      <div class="section-title">
+        <h2>हमारी फैक्ट्री और एक्टिविटी वीडियो</h2>
+        <p>रस्सी निर्माण और पैकिंग की ताज़ा झलकियाँ</p>
+      </div>
+      <div id="video-grid" class="grid">
+        <!-- Videos data/content.json से अपने आप यहाँ लोड होंगे -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Bulk Order Contact Form -->
+  <section id="contact" class="section">
+    <div class="section-title">
+      <h2>बल्क या कस्टमाइज्ड ऑर्डर के लिए संपर्क करें</h2>
+      <p>यदि आपकी कोई विशेष आवश्यकता (KG या टन में) है, तो नीचे विवरण भेजें</p>
+    </div>
+    <div class="contact-box">
+      <form id="whatsapp-form">
+        <input type="text" id="cust-name" placeholder="आपका नाम" required />
+        <input type="tel" id="cust-phone" placeholder="मोबाइल नंबर" required />
+        <select id="cust-product">
+          <option value="नारियल रस्सी (Coir Rope)">नारियल रस्सी (Coir Rope)</option>
+          <option value="कोकोपीट (Cocopeat)">कोकोपीट (Cocopeat)</option>
+          <option value="बेबी फाइबर (Baby Fiber)">बेबी फाइबर (Baby Fiber)</option>
+          <option value="अन्य / सभी उत्पाद">अन्य / सभी उत्पाद</option>
+        </select>
+        <textarea id="cust-msg" rows="3" placeholder="कितनी मात्रा (KG/टन) और किस शहर में चाहिए?"></textarea>
+        <button type="submit">WhatsApp पर ऑर्डर पूछें</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Coir Rope & Peat Enterprises | सभी अधिकार सुरक्षित
+  </footer>
+
+  <script>
+    // यहाँ अपना 10 अंकों का WhatsApp नंबर डालें (91 के साथ, बिना + या स्पेस के)
+    CONTACT WHATSAPP_NUMBER = "918709862707";
+
+    // YouTube लिंक को Embed में बदलने का फंक्शन
+    function getYouTubeEmbedUrl(url) {
+      if (!url) return null;
+      const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=|shorts\/)([^#&?]*).*/;
+      const match = url.match(regExp);
+      return (match && match[2].length === 11) ? `https://www.youtube.com/embed/${match[2]}` : null;
+    }
+
+    // data/content.json से प्रोडक्ट्स और वीडियो लोड करना
+    fetch('data/content.json')
+      .then(res => res.json())
+      .then(data => {
+        // 1. Products लोड करें
+        const productGrid = document.getElementById('product-grid');
+        productGrid.innerHTML = '';
+        (data.products || []).forEach(item => {
+          const waText = encodeURIComponent(`नमस्ते, मुझे "${item.title}" (${item.price}) के बारे में जानकारी और बल्क रेट चाहिए।`);
+          productGrid.innerHTML += `
+            <div class="card">
+              <img src="${item.image}" alt="${item.title}" />
+              <div class="card-body">
+                <h3>${item.title}</h3>
+                <p>${item.description || ''}</p>
+                <div class="price-row">
+                  <span class="price">${item.price}</span>
+                  <span class="status">${item.status || 'स्टॉक में है'}</span>
+                </div>
+                <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" class="btn-whatsapp">
+                  💬 ऑर्डर के लिए पूछें
+                </a>
+              </div>
+            </div>
+          `;
+        });
+
+        // 2. Activity Videos लोड करें
+        const videoGrid = document.getElementById('video-grid');
+        videoGrid.innerHTML = '';
+        (data.videos || []).forEach(vid => {
+          let mediaHtml = `<div class="video-placeholder">वीडियो जल्द अपलोड होगा</div>`;
+          const ytEmbed = getYouTubeEmbedUrl(vid.video_url);
+          if (ytEmbed) {
+            mediaHtml = `<iframe src="${ytEmbed}" allowfullscreen></iframe>`;
+          } else if (vid.video_url) {
+            mediaHtml = `<video controls src="${vid.video_url}"></video>`;
+          }
+
+          videoGrid.innerHTML += `
+            <div class="video-card">
+              <div class="video-wrapper">${mediaHtml}</div>
+              <div class="video-info">
+                <h3>${vid.title}</h3>
+                <p>${vid.description || ''}</p>
+              </div>
+            </div>
+          `;
+        });
+      })
+      .catch(err => console.error('Content load error:', err));
+
+    // Bulk Order Form को WhatsApp पर भेजना
+    document.getElementById('whatsapp-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value;
+      const phone = document.getElementById('cust-phone').value;
+      const product = document.getElementById('cust-product').value;
+      const msg = document.getElementById('cust-msg').value;
+      const fullMsg = encodeURIComponent(`नमस्ते! नया बल्क ऑर्डर:\nनाम: ${name}\nफोन: ${phone}\nउत्पाद: ${product}\nविवरण: ${msg}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${fullMsg}`, '_blank');
+    });
+
+    // Netlify Identity Login Redirect
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", user => {
+        if (!user) {
+          window.netlifyIdentity.on("login", () => {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>
